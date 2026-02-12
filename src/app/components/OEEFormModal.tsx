@@ -13,6 +13,7 @@ import {
     Stack,
     Box,
     Badge,
+    Tooltip,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import {
@@ -24,7 +25,9 @@ import {
     Timer,
     XCircle,
     Factory,
-    X
+    X,
+    Building,
+    Info,
 } from "lucide-react";
 import { StepProgress } from "./StepProgress";
 import { GaugeChart } from "./GaugeChart";
@@ -40,6 +43,7 @@ interface OEEData {
     idealCevrim: number;
     hataliUrun: number;
     firmaHat: string;
+    firmaAdi: string;
 }
 
 interface OEEFormModalProps {
@@ -54,7 +58,26 @@ interface OEEFormModalProps {
         stopTime: number;
         netTime: number;
         goodCount: number;
+        firmaAdi: string;
+        firmaHat: string;
+        vardiyaSuresi: number;
+        planlanmayanSure: number;
+        planliDurus: number;
+        plansizDurus: number;
+        toplamUretim: number;
+        idealCevrim: number;
+        hataliUrun: number;
     }) => void;
+}
+
+function InfoTooltip({ label }: { label: string }) {
+    return (
+        <Tooltip label={label} multiline w={280} withArrow position="top-start">
+            <Box component="span" style={{ cursor: "help", display: "inline-flex", marginLeft: 6, verticalAlign: "middle" }}>
+                <Info size={14} color="var(--text-secondary)" />
+            </Box>
+        </Tooltip>
+    );
 }
 
 export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps) {
@@ -71,6 +94,7 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
             idealCevrim: 0,
             hataliUrun: 0,
             firmaHat: "",
+            firmaAdi: "",
         },
     });
 
@@ -105,6 +129,15 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
             stopTime,
             netTime,
             goodCount,
+            firmaAdi: values.firmaAdi || "Bilinmiyor",
+            firmaHat: values.firmaHat,
+            vardiyaSuresi: values.vardiyaSuresi,
+            planlanmayanSure: values.planlanmayanSure,
+            planliDurus: values.planliDurus,
+            plansizDurus: values.plansizDurus,
+            toplamUretim: values.toplamUretim,
+            idealCevrim: values.idealCevrim,
+            hataliUrun: values.hataliUrun,
         });
         onClose();
     };
@@ -159,14 +192,14 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
                                     <Text fw={600} mt="xs">{t("step.ppt")}</Text>
                                 </Box>
                                 <NumberInput
-                                    label={t("form.shiftDuration")}
+                                    label={<>{t("form.shiftDuration")}<InfoTooltip label={t("tooltip.shiftDuration")} /></>}
                                     suffix={` ${t("unit.minutes")}`}
                                     min={0}
                                     leftSection={<Clock size={18} color="var(--text-secondary)" />}
                                     {...form.getInputProps("vardiyaSuresi")}
                                 />
                                 <NumberInput
-                                    label={t("form.unplannedTime")}
+                                    label={<>{t("form.unplannedTime")}<InfoTooltip label={t("tooltip.unplannedTime")} /></>}
                                     suffix={` ${t("unit.minutes")}`}
                                     min={0}
                                     leftSection={<Coffee size={18} color="var(--text-secondary)" />}
@@ -189,14 +222,14 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
                                     <Text fw={600} mt="xs">{t("step.stopTime")}</Text>
                                 </Box>
                                 <NumberInput
-                                    label={t("form.plannedStops")}
+                                    label={<>{t("form.plannedStops")}<InfoTooltip label={t("tooltip.plannedStops")} /></>}
                                     suffix={` ${t("unit.minutes")}`}
                                     min={0}
                                     leftSection={<Wrench size={18} color="var(--text-secondary)" />}
                                     {...form.getInputProps("planliDurus")}
                                 />
                                 <NumberInput
-                                    label={t("form.unplannedStops")}
+                                    label={<>{t("form.unplannedStops")}<InfoTooltip label={t("tooltip.unplannedStops")} /></>}
                                     suffix={` ${t("unit.minutes")}`}
                                     min={0}
                                     leftSection={<AlertTriangle size={18} color="var(--text-secondary)" />}
@@ -219,14 +252,14 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
                                     <Text fw={600} mt="xs">{t("step.production")}</Text>
                                 </Box>
                                 <NumberInput
-                                    label={t("form.totalProduction")}
+                                    label={<>{t("form.totalProduction")}<InfoTooltip label={t("tooltip.totalProduction")} /></>}
                                     suffix={` ${t("unit.pieces")}`}
                                     min={0}
                                     leftSection={<Package size={18} color="var(--text-secondary)" />}
                                     {...form.getInputProps("toplamUretim")}
                                 />
                                 <NumberInput
-                                    label={t("form.idealCycle")}
+                                    label={<>{t("form.idealCycle")}<InfoTooltip label={t("tooltip.idealCycle")} /></>}
                                     suffix={` ${t("unit.seconds")}`}
                                     min={0}
                                     leftSection={<Timer size={18} color="var(--text-secondary)" />}
@@ -249,14 +282,19 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
                                     <Text fw={600} mt="xs">{t("step.quality")}</Text>
                                 </Box>
                                 <NumberInput
-                                    label={t("form.defects")}
+                                    label={<>{t("form.defects")}<InfoTooltip label={t("tooltip.defects")} /></>}
                                     suffix={` ${t("unit.pieces")}`}
                                     min={0}
                                     leftSection={<XCircle size={18} color="var(--text-secondary)" />}
                                     {...form.getInputProps("hataliUrun")}
                                 />
                                 <TextInput
-                                    label={t("form.lineMachine")}
+                                    label={<>{t("form.companyName")}<InfoTooltip label={t("tooltip.companyName")} /></>}
+                                    leftSection={<Building size={18} color="var(--text-secondary)" />}
+                                    {...form.getInputProps("firmaAdi")}
+                                />
+                                <TextInput
+                                    label={<>{t("form.lineMachine")}<InfoTooltip label={t("tooltip.lineMachine")} /></>}
                                     leftSection={<Factory size={18} color="var(--text-secondary)" />}
                                     {...form.getInputProps("firmaHat")}
                                 />

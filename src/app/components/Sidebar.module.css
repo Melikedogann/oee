@@ -123,6 +123,15 @@
     font-weight: 500;
 }
 
+/* Desktop Utils */
+.desktopOnly {
+    display: block;
+}
+
+.mobileOnlyItem {
+    display: none !important;
+}
+
 /* Bottom Section */
 .bottomSection {
     padding: 16px 14px;
@@ -198,35 +207,68 @@
         right: 0;
         width: 100%;
         height: 72px;
+        /* Increased height for better touch targets */
         flex-direction: row;
         border-right: none;
         border-top: 1px solid var(--border-color);
-        padding: 0 8px;
+        padding: 0;
+        background: var(--bg-card);
+        /* Ensure solid background */
     }
 
     .logoSection,
     .divider,
     .bottomSection,
-    .actionSection {
-        display: none;
+    .actionSection,
+    .desktopOnly {
+        display: none !important;
+    }
+
+    .mobileOnlyItem {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
     }
 
     .navSection {
         flex-direction: row;
         width: 100%;
-        justify-content: space-around;
-        padding: 8px;
-        gap: 4px;
+        justify-content: space-evenly;
+        /* Even spacing */
+        align-items: center;
+        padding: 0 8px;
+        gap: 0;
+        overflow-x: auto;
+        /* Allow scrolling if too many items */
     }
 
     .navItem {
         flex-direction: column;
-        padding: 8px 12px;
+        padding: 8px 4px;
         gap: 4px;
+        min-width: 50px;
+        height: 100%;
+        border-radius: 0;
+        /* Full height touch target */
     }
 
     .navLabel {
-        display: block;
-        font-size: 10px;
+        display: block !important;
+        font-size: 9px;
+        text-align: center;
+        line-height: 1;
+        white-space: nowrap;
+        /* Prevent wrapping */
+    }
+
+    .navIcon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .navItem.active {
+        background: transparent;
+        border: none;
+        border-top: 2px solid var(--accent-blue);
     }
 }
