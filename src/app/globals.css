@@ -1,27 +1,34 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* User-defined color palette */
+  --bg-main: #0f172a;
+  /* En arka plan */
+  --bg-card: #1e293b;
+  /* Kartların arka planı */
+  --accent-blue: #3b82f6;
+  /* Vurgu rengi */
+  --text-primary: #f8fafc;
+  /* Ana metin */
+  --text-secondary: #94a3b8;
+  /* Yardımcı metin */
+  --border-color: #334155;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Legacy mappings */
+  --background: var(--bg-main);
+  --background-secondary: #0a0f1a;
+  --card-bg: var(--bg-card);
+  --card-bg-hover: #273548;
+  --foreground: var(--text-primary);
+  --foreground-muted: var(--text-secondary);
+  --accent: var(--accent-blue);
+  --accent-secondary: #22d3ee;
+  --accent-glow: rgba(59, 130, 246, 0.3);
+  --border: var(--border-color);
+  --border-accent: rgba(59, 130, 246, 0.3);
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* OEE Colors */
+  --oee-critical: #ef4444;
+  --oee-warning: #eab308;
+  --oee-good: #22c55e;
 }
 
 * {
@@ -30,13 +37,54 @@ body {
   margin: 0;
 }
 
+html,
+body {
+  max-width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 90%, rgba(34, 211, 238, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: white;
 }
