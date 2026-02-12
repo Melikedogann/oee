@@ -152,7 +152,7 @@ export default function OEECalculator() {
   const [oeeResults, setOeeResults] = useState<OEEResults | null>(null);
 
   const isMobile = useMediaQuery("(max-width: 50em)");
-  const gaugeSize = isMobile ? 260 : 300;
+  const gaugeSize = isMobile ? 200 : 300;
 
   // Excel data state
   const [excelData, setExcelData] = useState<ExcelRecord[]>([]);
@@ -813,7 +813,7 @@ export default function OEECalculator() {
 
         {/* Dashboard Tab */}
         {activeTab === "dashboard" && (
-          <Stack gap="xl">
+          <Stack gap={isMobile ? "md" : "xl"}>
             <Title order={2} className={styles.pageTitle}>{t("dashboard.welcome")}</Title>
 
             {!oeeResults ? (
@@ -837,170 +837,216 @@ export default function OEECalculator() {
             ) : (
               <>
                 {/* Main OEE Gauge */}
-                <Paper p="xl" radius="lg" className={styles.mainGaugeCard}>
+                <Paper p={isMobile ? "md" : "xl"} radius="lg" className={styles.mainGaugeCard}>
                   <SimpleGrid cols={{ base: 1, md: 2 }} spacing="xl">
-                    <Box className={styles.gaugeSection}>
+                    <Box className={styles.gaugeSection} style={isMobile ? { padding: '8px' } : undefined}>
                       <GaugeChart value={oeeResults.oee} size={gaugeSize} />
                       <Badge
                         color={getOEEColor(oeeResults.oee)}
-                        size="xl"
+                        size={isMobile ? "lg" : "xl"}
                         variant="light"
-                        mt="md"
+                        mt="sm"
                       >
                         {getOEELabel(oeeResults.oee)}
                       </Badge>
                     </Box>
 
-                    <Stack gap="lg" justify="center">
-                      <Title order={4}>{t("dashboard.lastCalculation")}</Title>
-                      <SimpleGrid cols={2} spacing="md">
-                        <Paper p="lg" className={styles.kpiCard}>
-                          <Group gap="sm">
-                            <Box className={styles.kpiIcon} style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
-                              <Clock size={20} color="#3b82f6" />
-                            </Box>
-                            <Box>
-                              <Text size="xs" c="dimmed">{t("metric.ppt")}</Text>
-                              <Text size="lg" fw={700}>{oeeResults.ppt} {t("unit.minutes")}</Text>
-                            </Box>
-                          </Group>
-                        </Paper>
-                        <Paper p="lg" className={styles.kpiCard}>
-                          <Group gap="sm">
-                            <Box className={styles.kpiIcon} style={{ background: 'rgba(234, 179, 8, 0.15)' }}>
-                              <Pause size={20} color="#eab308" />
-                            </Box>
-                            <Box>
-                              <Text size="xs" c="dimmed">{t("metric.stopTime")}</Text>
-                              <Text size="lg" fw={700}>{oeeResults.stopTime} {t("unit.minutes")}</Text>
-                            </Box>
-                          </Group>
-                        </Paper>
-                        <Paper p="lg" className={styles.kpiCard}>
-                          <Group gap="sm">
-                            <Box className={styles.kpiIcon} style={{ background: 'rgba(34, 211, 238, 0.15)' }}>
-                              <Activity size={20} color="#22d3ee" />
-                            </Box>
-                            <Box>
-                              <Text size="xs" c="dimmed">{t("metric.netTime")}</Text>
-                              <Text size="lg" fw={700}>{oeeResults.netTime} {t("unit.minutes")}</Text>
-                            </Box>
-                          </Group>
-                        </Paper>
-                        <Paper p="lg" className={styles.kpiCard}>
-                          <Group gap="sm">
-                            <Box className={styles.kpiIcon} style={{ background: 'rgba(34, 197, 94, 0.15)' }}>
-                              <CheckCircle size={20} color="#22c55e" />
-                            </Box>
-                            <Box>
-                              <Text size="xs" c="dimmed">{t("metric.goodCount")}</Text>
-                              <Text size="lg" fw={700}>{oeeResults.goodCount} {t("unit.pieces")}</Text>
-                            </Box>
-                          </Group>
-                        </Paper>
-                      </SimpleGrid>
-                    </Stack>
+                    {!isMobile && (
+                      <Stack gap="lg" justify="center">
+                        <Title order={4}>{t("dashboard.lastCalculation")}</Title>
+                        <SimpleGrid cols={2} spacing="md">
+                          <Paper p="lg" className={styles.kpiCard}>
+                            <Group gap="sm">
+                              <Box className={styles.kpiIcon} style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
+                                <Clock size={20} color="#3b82f6" />
+                              </Box>
+                              <Box>
+                                <Text size="xs" c="dimmed">{t("metric.ppt")}</Text>
+                                <Text size="lg" fw={700}>{oeeResults.ppt} {t("unit.minutes")}</Text>
+                              </Box>
+                            </Group>
+                          </Paper>
+                          <Paper p="lg" className={styles.kpiCard}>
+                            <Group gap="sm">
+                              <Box className={styles.kpiIcon} style={{ background: 'rgba(234, 179, 8, 0.15)' }}>
+                                <Pause size={20} color="#eab308" />
+                              </Box>
+                              <Box>
+                                <Text size="xs" c="dimmed">{t("metric.stopTime")}</Text>
+                                <Text size="lg" fw={700}>{oeeResults.stopTime} {t("unit.minutes")}</Text>
+                              </Box>
+                            </Group>
+                          </Paper>
+                          <Paper p="lg" className={styles.kpiCard}>
+                            <Group gap="sm">
+                              <Box className={styles.kpiIcon} style={{ background: 'rgba(34, 211, 238, 0.15)' }}>
+                                <Activity size={20} color="#22d3ee" />
+                              </Box>
+                              <Box>
+                                <Text size="xs" c="dimmed">{t("metric.netTime")}</Text>
+                                <Text size="lg" fw={700}>{oeeResults.netTime} {t("unit.minutes")}</Text>
+                              </Box>
+                            </Group>
+                          </Paper>
+                          <Paper p="lg" className={styles.kpiCard}>
+                            <Group gap="sm">
+                              <Box className={styles.kpiIcon} style={{ background: 'rgba(34, 197, 94, 0.15)' }}>
+                                <CheckCircle size={20} color="#22c55e" />
+                              </Box>
+                              <Box>
+                                <Text size="xs" c="dimmed">{t("metric.goodCount")}</Text>
+                                <Text size="lg" fw={700}>{oeeResults.goodCount} {t("unit.pieces")}</Text>
+                              </Box>
+                            </Group>
+                          </Paper>
+                        </SimpleGrid>
+                      </Stack>
+                    )}
                   </SimpleGrid>
                 </Paper>
 
                 {/* Metric Cards */}
-                <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="lg">
-                  <Paper p="xl" radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
+                <SimpleGrid cols={{ base: 1, sm: 3 }} spacing={isMobile ? "sm" : "lg"}>
+                  <Paper p={isMobile ? "md" : "xl"} radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
                     <Text size="sm" c="dimmed">{t("metric.availability")}</Text>
-                    <Title order={2} c="blue">%{oeeResults.availability.toFixed(1)}</Title>
-                    <Progress value={Math.min(oeeResults.availability, 100)} color="blue" size="lg" radius="xl" mt="md" />
+                    <Title order={isMobile ? 3 : 2} c="blue">%{oeeResults.availability.toFixed(1)}</Title>
+                    <Progress value={Math.min(oeeResults.availability, 100)} color="blue" size="lg" radius="xl" mt="sm" />
                   </Paper>
-                  <Paper p="xl" radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
+                  <Paper p={isMobile ? "md" : "xl"} radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
                     <Text size="sm" c="dimmed">{t("metric.performance")}</Text>
-                    <Title order={2} c="yellow">%{oeeResults.performance.toFixed(1)}</Title>
-                    <Progress value={Math.min(oeeResults.performance, 100)} color="yellow" size="lg" radius="xl" mt="md" />
+                    <Title order={isMobile ? 3 : 2} c="yellow">%{oeeResults.performance.toFixed(1)}</Title>
+                    <Progress value={Math.min(oeeResults.performance, 100)} color="yellow" size="lg" radius="xl" mt="sm" />
                   </Paper>
-                  <Paper p="xl" radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
+                  <Paper p={isMobile ? "md" : "xl"} radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
                     <Text size="sm" c="dimmed">{t("metric.quality")}</Text>
-                    <Title order={2} c="green">%{oeeResults.quality.toFixed(1)}</Title>
-                    <Progress value={Math.min(oeeResults.quality, 100)} color="green" size="lg" radius="xl" mt="md" />
+                    <Title order={isMobile ? 3 : 2} c="green">%{oeeResults.quality.toFixed(1)}</Title>
+                    <Progress value={Math.min(oeeResults.quality, 100)} color="green" size="lg" radius="xl" mt="sm" />
                   </Paper>
                 </SimpleGrid>
 
-                {/* Charts Row - Donut + Quality Bar */}
-                <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
-                  <Paper p="xl" radius="lg" className={styles.chartCard}>
-                    <Title order={5} mb="md">{t("dashboard.oeeBreakdown")}</Title>
-                    <ResponsiveContainer width="100%" height={250}>
-                      <PieChart>
-                        <Pie
-                          data={donutData}
-                          cx="50%"
-                          cy="50%"
-                          innerRadius={60}
-                          outerRadius={100}
-                          paddingAngle={4}
-                          dataKey="value"
-                          label={({ name, value }) => `${value}%`}
-                        >
-                          {donutData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} />
-                          ))}
-                        </Pie>
-                        <RechartsTooltip
-                          contentStyle={{ background: "#1e293b", border: "1px solid #334155", borderRadius: 8 }}
-                          itemStyle={{ color: "#f8fafc" }}
-                        />
-                        <Legend />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  </Paper>
+                {/* Charts Row - Donut + Quality Bar (Hidden on Mobile) */}
+                {!isMobile && (
+                  <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
+                    <Paper p="xl" radius="lg" className={styles.chartCard}>
+                      <Title order={5} mb="md">{t("dashboard.oeeBreakdown")}</Title>
+                      <ResponsiveContainer width="100%" height={250}>
+                        <PieChart>
+                          <Pie
+                            data={donutData}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={60}
+                            outerRadius={100}
+                            paddingAngle={4}
+                            dataKey="value"
+                            label={({ name, value }) => `${value}%`}
+                          >
+                            {donutData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                            ))}
+                          </Pie>
+                          <RechartsTooltip
+                            contentStyle={{ background: "#1e293b", border: "1px solid #334155", borderRadius: 8 }}
+                            itemStyle={{ color: "#f8fafc" }}
+                          />
+                          <Legend />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </Paper>
 
-                  <Paper p="xl" radius="lg" className={styles.chartCard}>
-                    <Title order={5} mb="md">{t("dashboard.qualityBreakdown")}</Title>
-                    <BarChart
-                      h={250}
-                      data={qualityBarData}
-                      dataKey="name"
-                      type="stacked"
-                      series={[
-                        { name: t("metric.goodCount"), color: "green" },
-                        { name: t("form.defects"), color: "red" },
-                      ]}
-                      withLegend
-                    />
-                  </Paper>
-                </SimpleGrid>
+                    <Paper p="xl" radius="lg" className={styles.chartCard}>
+                      <Title order={5} mb="md">{t("dashboard.qualityBreakdown")}</Title>
+                      <BarChart
+                        h={250}
+                        data={qualityBarData}
+                        dataKey="name"
+                        type="stacked"
+                        series={[
+                          { name: t("metric.goodCount"), color: "green" },
+                          { name: t("form.defects"), color: "red" },
+                        ]}
+                        withLegend
+                      />
+                    </Paper>
+                  </SimpleGrid>
+                )}
 
                 {/* Action Buttons */}
-                <Group justify="center" gap="md" className={styles.actionGroup}>
-                  <Button
-                    leftSection={<Save size={18} />}
-                    onClick={handleSaveReport}
-                    color="blue"
-                  >
-                    {t("button.saveReport")}
-                  </Button>
-                  <Button
-                    variant="light"
-                    leftSection={<FileDown size={18} />}
-                    onClick={() => handleExportPDFClick()}
-                    color="red"
-                  >
-                    {t("button.exportPdf")}
-                  </Button>
-                  <Button
-                    variant="light"
-                    leftSection={<FileSpreadsheet size={18} />}
-                    onClick={handleExportExcel}
-                    color="green"
-                  >
-                    {t("button.exportExcel")}
-                  </Button>
-                  <Button
-                    variant="subtle"
-                    leftSection={<Calculator size={18} />}
-                    onClick={() => setModalOpened(true)}
-                    className={isMobile ? styles.startButtonAnimated : ""}
-                  >
-                    {t("button.newCalculation")}
-                  </Button>
-                </Group>
+                {isMobile ? (
+                  <SimpleGrid cols={2} spacing="xs">
+                    <Button
+                      size="sm"
+                      leftSection={<Save size={16} />}
+                      onClick={handleSaveReport}
+                      color="blue"
+                      fullWidth
+                    >
+                      {t("button.saveReport")}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="light"
+                      leftSection={<FileDown size={16} />}
+                      onClick={() => handleExportPDFClick()}
+                      color="red"
+                      fullWidth
+                    >
+                      PDF
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="light"
+                      leftSection={<FileSpreadsheet size={16} />}
+                      onClick={handleExportExcel}
+                      color="green"
+                      fullWidth
+                    >
+                      Excel
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="subtle"
+                      leftSection={<Calculator size={16} />}
+                      onClick={() => setModalOpened(true)}
+                      fullWidth
+                    >
+                      {t("button.newCalculation")}
+                    </Button>
+                  </SimpleGrid>
+                ) : (
+                  <Group justify="center" gap="md" className={styles.actionGroup}>
+                    <Button
+                      leftSection={<Save size={18} />}
+                      onClick={handleSaveReport}
+                      color="blue"
+                    >
+                      {t("button.saveReport")}
+                    </Button>
+                    <Button
+                      variant="light"
+                      leftSection={<FileDown size={18} />}
+                      onClick={() => handleExportPDFClick()}
+                      color="red"
+                    >
+                      {t("button.exportPdf")}
+                    </Button>
+                    <Button
+                      variant="light"
+                      leftSection={<FileSpreadsheet size={18} />}
+                      onClick={handleExportExcel}
+                      color="green"
+                    >
+                      {t("button.exportExcel")}
+                    </Button>
+                    <Button
+                      variant="subtle"
+                      leftSection={<Calculator size={18} />}
+                      onClick={() => setModalOpened(true)}
+                    >
+                      {t("button.newCalculation")}
+                    </Button>
+                  </Group>
+                )}
               </>
             )}
           </Stack>

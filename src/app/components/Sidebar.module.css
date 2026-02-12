@@ -11,6 +11,19 @@
     z-index: 1000;
 }
 
+/* ===== MOBILE NAV: hidden on desktop ===== */
+.mobileNav {
+    display: none;
+}
+
+/* ===== DESKTOP CONTENT: visible by default ===== */
+.desktopContent {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+}
+
 /* Logo Section */
 .logoSection {
     padding: 28px 24px 20px;
@@ -123,15 +136,6 @@
     font-weight: 500;
 }
 
-/* Desktop Utils */
-.desktopOnly {
-    display: block;
-}
-
-.mobileOnlyItem {
-    display: none !important;
-}
-
 /* Bottom Section */
 .bottomSection {
     padding: 16px 14px;
@@ -158,7 +162,7 @@
     font-weight: 500;
 }
 
-/* Mobile responsive */
+/* ====== TABLET (≤900px) ====== */
 @media (max-width: 900px) {
     .sidebar {
         width: 80px;
@@ -199,6 +203,7 @@
     }
 }
 
+/* ====== MOBILE BOTTOM BAR (≤600px) ====== */
 @media (max-width: 600px) {
     .sidebar {
         position: fixed;
@@ -206,96 +211,105 @@
         top: auto;
         left: 0;
         right: 0;
-        width: 100%;
-        height: 72px;
-        /* Increased height for better touch targets */
+        width: 100vw;
+        max-width: 100%;
+        height: 62px;
         flex-direction: row;
         border-right: none;
         border-top: 1px solid var(--border-color);
         padding: 0;
+        margin: 0;
         background: var(--bg-card);
-        /* Ensure solid background */
         z-index: 1000;
-        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
-        /* Add shadow for better separation */
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
     }
 
-    .logoSection,
-    .divider,
-    .bottomSection,
-    .actionSection,
-    .desktopOnly {
+    /* Hide desktop, show mobile */
+    .desktopContent {
         display: none !important;
     }
 
-    .mobileOnlyItem {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-    }
-
-    .navSection {
-        flex-direction: row;
+    .mobileNav {
+        display: table !important;
+        table-layout: fixed;
         width: 100%;
-        justify-content: space-around;
-        /* Better spacing than space-evenly for 4-5 items */
-        align-items: center;
-        padding: 0 4px;
-        gap: 0;
-        margin: 0;
-        overflow-x: auto;
-        /* Allow scrolling if too many items */
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .navItem {
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        padding: 8px 4px;
-        gap: 4px;
-        min-width: 64px;
-        /* Minimum touch target width */
         height: 100%;
-        border-radius: 8px;
-        /* Slight radius for active state */
-        margin: 0 2px;
     }
 
-    .navLabel {
-        display: block !important;
-        font-size: 10px;
-        font-weight: 500;
+    /* Each nav item: table-cell = guaranteed equal width, never shifts */
+    .mobileNavItem {
+        display: table-cell;
+        vertical-align: middle;
         text-align: center;
-        line-height: 1.2;
-        white-space: nowrap;
-        /* Prevent wrapping */
-    }
-
-    .navIcon {
-        width: 24px;
-        /* Larger icons for touch */
-        height: 24px;
-        margin-bottom: 2px;
-    }
-
-    .navItem.active {
-        background: transparent;
-        border: none;
-        color: var(--accent-blue);
+        cursor: pointer;
+        color: var(--text-secondary);
+        transition: color 0.15s ease, background 0.15s ease;
         position: relative;
+        padding: 4px 0;
+        height: 58px;
+        box-sizing: border-box;
     }
 
-    .navItem.active::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 40%;
-        height: 3px;
-        background-color: var(--accent-blue);
-        border-radius: 0 0 4px 4px;
+    .mobileNavIcon {
+        color: inherit;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .mobileNavLabel {
+        display: block;
+        font-size: 8px;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: inherit;
+        margin-top: 2px;
+        letter-spacing: -0.2px;
+    }
+
+    /* Active state — inset shadow box, no border change */
+    .mobileActive {
+        color: var(--accent-blue, #3b82f6);
+        background: rgba(59, 130, 246, 0.1);
+        box-shadow: inset 0 0 0 1.5px rgba(59, 130, 246, 0.35);
+    }
+
+    /* NO font-weight change on active — prevents text reflow */
+
+    /* Disabled state */
+    .mobileDisabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+
+    /* OEE Hesapla — Raised Center Button */
+    .mobileCalcButton {
+        color: white !important;
+        background: none !important;
+        box-shadow: none !important;
+        padding: 0;
+        vertical-align: bottom;
+    }
+
+    .calcButtonInner {
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        box-shadow: 0 3px 12px rgba(59, 130, 246, 0.45);
+        margin-bottom: 12px;
+        transition: transform 0.15s ease;
+    }
+
+    .calcButtonInner:active {
+        transform: scale(0.92);
     }
 }

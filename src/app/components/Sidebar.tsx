@@ -24,61 +24,45 @@ interface SidebarProps {
 export function Sidebar({ activeTab, onTabChange, excelDataLoaded, onStartCalculation, onGoHome }: SidebarProps) {
     const { language, setLanguage, t } = useLanguage();
 
-    const navItems = [
+    // All nav items for mobile bottom bar (7 items)
+    const mobileNavItems = [
         { id: "home", icon: Home, label: t("nav.home"), action: onGoHome },
+        { id: "dashboard", icon: LayoutDashboard, label: "Dashboard" },
+        { id: "excelYukle", icon: FileSpreadsheet, label: "Excel" },
+        { id: "start-calc", icon: Calculator, label: "OEE", action: onStartCalculation, special: true },
+        { id: "excelAnaliz", icon: TrendingUp, label: t("nav.analysis"), disabled: !excelDataLoaded },
+        { id: "savedReports", icon: Save, label: t("nav.savedReports") },
+        { id: "language", icon: Languages, label: language === "tr" ? "EN" : "TR", action: () => setLanguage(language === "tr" ? "en" : "tr") },
+    ];
+
+    // Desktop nav items
+    const desktopNavItems = [
         { id: "dashboard", icon: LayoutDashboard, label: t("nav.dashboard") },
-        { id: "start-calc", icon: Calculator, label: t("button.calculate"), action: onStartCalculation, special: true },
         { id: "excelYukle", icon: FileSpreadsheet, label: t("nav.excelUpload") },
         { id: "excelAnaliz", icon: TrendingUp, label: t("nav.analysis"), disabled: !excelDataLoaded },
         { id: "savedReports", icon: Save, label: t("nav.savedReports") },
-        { id: "language", icon: Languages, label: language === "tr" ? "English" : "Türkçe", action: () => setLanguage(language === "tr" ? "en" : "tr") },
     ];
 
     return (
         <Box className={styles.sidebar}>
-            {/* Logo Section - Hidden on Mobile */}
-            <Box className={styles.logoSection}>
-                <Box className={styles.logoContainer}>
-                    <Calculator size={28} color="white" />
-                </Box>
-                <Text className={styles.appName}>OEE Analyzer</Text>
-                <Text className={styles.appSubtitle}>{t("app.subtitle")}</Text>
-            </Box>
-
-            <Divider className={styles.divider} />
-
-            {/* Desktop Action Section - Hidden on Mobile via CSS, but we moved functionality to navItems */}
-            <Box className={`${styles.actionSection} ${styles.desktopOnly}`}>
-                <Box className={styles.startButton} onClick={onStartCalculation}>
-                    <Calculator size={18} />
-                    <Text className={styles.startButtonText}>{t("button.startCalculation")}</Text>
-                </Box>
-            </Box>
-
-            <Divider className={`${styles.divider} ${styles.desktopOnly}`} />
-
-            {/* Navigation Items - Visible on Mobile Bottom Bar */}
-            <Stack gap="xs" className={styles.navSection}>
-                {navItems.map((item) => {
-                    // Filter out items that shouldn't be in the main list on desktop if they are duplicated
-                    // But actually, we want Home and Language at bottom on desktop.
-                    // Let's hide Home and Language from this main list on DESKTOP via CSS classes?
-                    // Or just handle rendering logic here.
-
-                    const isDesktopBottomItem = item.id === "home" || item.id === "language";
-                    const isDesktopActionItem = item.id === "start-calc";
+            {/* ===== MOBILE BOTTOM NAV (shown via CSS on ≤600px) ===== */}
+            <Box className={styles.mobileNav}>
+                {mobileNavItems.map((item) => {
+                    const isActive = activeTab === item.id;
+                    const isSpecial = item.special;
+                    const isDisabled = item.disabled;
 
                     return (
                         <Box
                             key={item.id}
                             className={`
-                                ${styles.navItem} 
-                                ${activeTab === item.id ? styles.active : ""} 
-                                ${item.disabled ? styles.disabled : ""}
-                                ${isDesktopBottomItem || isDesktopActionItem ? styles.mobileOnlyItem : ""} 
+                                ${styles.mobileNavItem}
+                                ${isActive ? styles.mobileActive : ""}
+                                ${isSpecial ? styles.mobileCalcButton : ""}
+                                ${isDisabled ? styles.mobileDisabled : ""}
                             `}
                             onClick={() => {
-                                if (item.disabled) return;
+                                if (isDisabled) return;
                                 if (item.action) {
                                     item.action();
                                 } else {
@@ -86,28 +70,81 @@ export function Sidebar({ activeTab, onTabChange, excelDataLoaded, onStartCalcul
                                 }
                             }}
                         >
-                            <item.icon size={20} className={styles.navIcon} />
-                            <Text className={styles.navLabel}>{item.label}</Text>
+                            {isSpecial ? (
+                                <Box className={styles.calcButtonInner}>
+                                    <item.icon size={22} />
+                                </Box>
+                            ) : (
+                                <>
+                                    <item.icon size={20} className={styles.mobileNavIcon} />
+                                    <Text className={styles.mobileNavLabel}>{item.label}</Text>
+                                </>
+                            )}
                         </Box>
                     );
                 })}
-            </Stack>
+            </Box>
 
-            {/* Desktop Bottom Section */}
-            <Box className={styles.bottomSection}>
-                <Divider className={styles.divider} />
-                <Box className={styles.navItem} onClick={onGoHome}>
-                    <Home size={18} />
-                    <Text className={styles.navLabel}>{t("nav.home")}</Text>
+            {/* ===== DESKTOP SIDEBAR (shown via CSS on >600px) ===== */}
+            <Box className={styles.desktopContent}>
+                {/* Logo Section */}
+                <Box className={styles.logoSection}>
+                    <Box className={styles.logoContainer}>
+                        <Calculator size={28} color="white" />
+                    </Box>
+                    <Text className={styles.appName}>OEE Analyzer</Text>
+                    <Text className={styles.appSubtitle}>{t("app.subtitle")}</Text>
                 </Box>
-                <Box
-                    className={styles.langToggle}
-                    onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
-                >
-                    <Languages size={18} />
-                    <Text className={styles.langText}>
-                        {language === "tr" ? "English" : "Türkçe"}
-                    </Text>
+
+                <Divider className={styles.divider} />
+
+                {/* Desktop Action Button */}
+                <Box className={styles.actionSection}>
+                    <Box className={styles.startButton} onClick={onStartCalculation}>
+                        <Calculator size={18} />
+                        <Text className={styles.startButtonText}>{t("button.startCalculation")}</Text>
+                    </Box>
+                </Box>
+
+                <Divider className={styles.divider} />
+
+                {/* Navigation Items */}
+                <Stack gap="xs" className={styles.navSection}>
+                    {desktopNavItems.map((item) => (
+                        <Box
+                            key={item.id}
+                            className={`
+                                ${styles.navItem} 
+                                ${activeTab === item.id ? styles.active : ""} 
+                                ${item.disabled ? styles.disabled : ""}
+                            `}
+                            onClick={() => {
+                                if (item.disabled) return;
+                                onTabChange(item.id);
+                            }}
+                        >
+                            <item.icon size={20} className={styles.navIcon} />
+                            <Text className={styles.navLabel}>{item.label}</Text>
+                        </Box>
+                    ))}
+                </Stack>
+
+                {/* Desktop Bottom Section */}
+                <Box className={styles.bottomSection}>
+                    <Divider className={styles.divider} />
+                    <Box className={styles.navItem} onClick={onGoHome}>
+                        <Home size={18} />
+                        <Text className={styles.navLabel}>{t("nav.home")}</Text>
+                    </Box>
+                    <Box
+                        className={styles.langToggle}
+                        onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
+                    >
+                        <Languages size={18} />
+                        <Text className={styles.langText}>
+                            {language === "tr" ? "English" : "Türkçe"}
+                        </Text>
+                    </Box>
                 </Box>
             </Box>
         </Box>

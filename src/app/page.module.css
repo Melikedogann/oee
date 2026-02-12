@@ -82,6 +82,13 @@
   border-color: rgba(59, 130, 246, 0.3);
 }
 
+.metricCardHighlight {
+  background: var(--bg-card);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
 /* OEE Main Card */
 .oeeMainCard {
   background: var(--bg-card);

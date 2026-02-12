@@ -51,16 +51,18 @@ export function GaugeChart({ value, label, size = 280 }: GaugeChartProps) {
         return ["#ef4444", "#dc2626"];
     };
 
-    // Calculate SVG arc path
-    const radius = (size - 40) / 2;
-    const centerX = size / 2;
-    const centerY = size / 2 + 20;
+    // SVG geometry
     const strokeWidth = 20;
+    const padding = 30;
+    const radius = (size - padding * 2) / 2;
+    const centerX = size / 2;
+    // Push center down so the top arc fits within the viewBox
+    const centerY = size * 0.65;
 
-    // Arc from 180° to 0° (left to right, semicircle)
+    // Arc from 180° (left) to 0° (right), sweeping through the top
     const startAngle = 180;
     const endAngle = 0;
-    const totalAngle = startAngle - endAngle;
+    const totalAngle = startAngle - endAngle; // 180
 
     const polarToCartesian = (cx: number, cy: number, r: number, angleInDegrees: number) => {
         const angleInRadians = (angleInDegrees * Math.PI) / 180;
@@ -75,7 +77,8 @@ export function GaugeChart({ value, label, size = 280 }: GaugeChartProps) {
         const end = polarToCartesian(centerX, centerY, radius, endAngleDeg);
         const largeArcFlag = startAngleDeg - endAngleDeg > 180 ? 1 : 0;
 
-        return `M ${start.x} ${start.y} A ${radius} ${radius} 0 ${largeArcFlag} 0 ${end.x} ${end.y}`;
+        // sweep-flag = 1 → clockwise arc (goes through the TOP)
+        return `M ${start.x} ${start.y} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${end.x} ${end.y}`;
     };
 
     // Background arc (full semicircle)
@@ -88,9 +91,12 @@ export function GaugeChart({ value, label, size = 280 }: GaugeChartProps) {
     const gradientColors = getGradientColors(animatedValue);
     const gradientId = `gaugeGradient-${Math.random().toString(36).substr(2, 9)}`;
 
+    // SVG viewBox height — enough to show the top arc + labels below
+    const svgHeight = size * 0.8;
+
     return (
-        <Box className={styles.gaugeContainer} style={{ width: size, height: size * 0.7 }}>
-            <svg width={size} height={size * 0.7} viewBox={`0 0 ${size} ${size * 0.7}`}>
+        <Box className={styles.gaugeContainer} style={{ width: size, height: svgHeight }}>
+            <svg width={size} height={svgHeight} viewBox={`0 0 ${size} ${svgHeight}`}>
                 <defs>
                     <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stopColor={gradientColors[0]} />
@@ -127,42 +133,72 @@ export function GaugeChart({ value, label, size = 280 }: GaugeChartProps) {
                     />
                 )}
 
-                {/* Scale markers */}
+                {/* Scale markers — on the OUTER edge of the arc */}
                 {[0, 25, 50, 75, 100].map((mark) => {
                     const angle = startAngle - (mark / 100) * totalAngle;
-                    const innerPoint = polarToCartesian(centerX, centerY, radius - strokeWidth / 2 - 8, angle);
-                    const outerPoint = polarToCartesian(centerX, centerY, radius - strokeWidth / 2 - 3, angle);
+                    const outerPoint = polarToCartesian(centerX, centerY, radius + strokeWidth / 2 + 3, angle);
+                    const innerPoint = polarToCartesian(centerX, centerY, radius + strokeWidth / 2 + 8, angle);
                     return (
                         <line
                             key={mark}
-                            x1={innerPoint.x}
-                            y1={innerPoint.y}
-                            x2={outerPoint.x}
-                            y2={outerPoint.y}
+                            x1={outerPoint.x}
+                            y1={outerPoint.y}
+                            x2={innerPoint.x}
+                            y2={innerPoint.y}
                             stroke="rgba(255, 255, 255, 0.3)"
                             strokeWidth={2}
                         />
                     );
                 })}
-            </svg>
 
-            {/* Center value display */}
-            <Box className={styles.valueContainer}>
-                <Text
-                    className={styles.valueText}
-                    style={{ color: getColor(animatedValue) }}
+                {/* Scale labels along the arc */}
+                {[0, 50, 100].map((mark) => {
+                    const angle = startAngle - (mark / 100) * totalAngle;
+                    const labelPos = polarToCartesian(centerX, centerY, radius + strokeWidth / 2 + 20, angle);
+                    return (
+                        <text
+                            key={`label-${mark}`}
+                            x={labelPos.x}
+                            y={labelPos.y}
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                            fill="rgba(255, 255, 255, 0.4)"
+                            fontSize={11}
+                            fontWeight={500}
+                        >
+                            {mark}%
+                        </text>
+                    );
+                })}
+
+                {/* Center value display */}
+                <text
+                    x={centerX}
+                    y={centerY - 8}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill={getColor(animatedValue)}
+                    fontSize={size * 0.18}
+                    fontWeight={800}
+                    style={{ filter: `drop-shadow(0 0 20px ${getColor(animatedValue)})` }}
                 >
                     {animatedValue.toFixed(1)}%
-                </Text>
-                {label && <Text className={styles.labelText}>{label}</Text>}
-            </Box>
+                </text>
 
-            {/* Scale labels */}
-            <Box className={styles.scaleLabels}>
-                <Text className={styles.scaleLabel} style={{ left: 10 }}>0%</Text>
-                <Text className={styles.scaleLabel} style={{ left: "50%", transform: "translateX(-50%)" }}>50%</Text>
-                <Text className={styles.scaleLabel} style={{ right: 10 }}>100%</Text>
-            </Box>
+                {label && (
+                    <text
+                        x={centerX}
+                        y={centerY + size * 0.1}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        fill="rgba(255, 255, 255, 0.6)"
+                        fontSize={14}
+                        fontWeight={500}
+                    >
+                        {label}
+                    </text>
+                )}
+            </svg>
         </Box>
     );
 }

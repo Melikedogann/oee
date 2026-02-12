@@ -119,7 +119,8 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
             setActiveStep(1);
             form.reset();
         }
-    }, [opened, form]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [opened]);
 
     const nextStep = () => setActiveStep((current) => (current < 4 ? current + 1 : current));
 
@@ -186,14 +187,12 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
                 <Box className={styles.modalInner}>
                     {/* Left: Form */}
                     <Box className={styles.formSection}>
-                        {/* Step Progress - Hidden on Mobile */}
-                        {!isMobile && (
-                            <StepProgress
-                                currentStep={activeStep}
-                                totalSteps={4}
-                                onStepClick={setActiveStep}
-                            />
-                        )}
+                        {/* Step Progress */}
+                        <StepProgress
+                            currentStep={activeStep}
+                            totalSteps={4}
+                            onStepClick={setActiveStep}
+                        />
 
                         {/* Step 1 */}
                         {activeStep === 1 && (
