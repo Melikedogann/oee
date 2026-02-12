@@ -116,6 +116,14 @@
     margin-left: 80px;
     padding: 24px;
   }
+
+  /* Centered Start Calculation Button (Initial) - Mobile & Tablet */
+  .centerStartBtn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+  }
 }
 
 @keyframes pulse-soft {
@@ -158,13 +166,7 @@
     width: 100%;
   }
 
-  /* Centered Start Calculation Button (Initial) */
-  .centerStartBtn {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin-top: 20px;
-  }
+
 
   /* Feature Cards Highlight on Mobile */
   .kpiCard {

@@ -808,14 +808,16 @@ export default function OEECalculator() {
                   <Calculator size={64} color="var(--text-secondary)" strokeWidth={1} />
                   <Title order={3} mt="lg" c="dimmed">{t("dashboard.noData")}</Title>
                   <Text c="dimmed" mt="sm">{t("dashboard.noDataDesc")}</Text>
-                  <Button
-                    size="lg"
-                    mt="xl"
-                    leftSection={<Calculator size={20} />}
-                    onClick={() => setModalOpened(true)}
-                  >
-                    {t("button.startCalculation")}
-                  </Button>
+                  <Box className={styles.centerStartBtn}>
+                    <Button
+                      size="lg"
+                      mt="xl"
+                      leftSection={<Calculator size={20} />}
+                      onClick={() => setModalOpened(true)}
+                    >
+                      {t("button.startCalculation")}
+                    </Button>
+                  </Box>
                 </Box>
               </Paper>
             ) : (
