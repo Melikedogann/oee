@@ -770,14 +770,28 @@ export default function OEECalculator() {
     return <LandingPage onStart={() => setShowLanding(false)} />;
   }
 
+  // Handle tab change with modal closing
+  const handleTabChange = (tab: string) => {
+    setModalOpened(false);
+    setExportModalOpen(false);
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleStartCalculation = () => {
+    setModalOpened(true);
+    // Reset logic is handled inside the modal or we can force it here if we lift state.
+    // Ideally modal handles its own reset on open.
+  };
+
   return (
     <Box className={styles.appContainer}>
       {/* Sidebar */}
       <Sidebar
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={handleTabChange}
         excelDataLoaded={excelData.length > 0}
-        onStartCalculation={() => setModalOpened(true)}
+        onStartCalculation={handleStartCalculation}
         onGoHome={() => setShowLanding(true)}
       />
 

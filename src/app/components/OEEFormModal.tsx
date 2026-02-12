@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     Modal,
     Button,
@@ -113,9 +113,15 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
     const quality = values.toplamUretim > 0 ? (goodCount / values.toplamUretim) * 100 : 0;
     const oee = (availability * performance * quality) / 10000;
 
-    const nextStep = () => {
-        if (activeStep < 4) setActiveStep(activeStep + 1);
-    };
+    // Reset to step 1 when modal opens
+    useEffect(() => {
+        if (opened) {
+            setActiveStep(1);
+            form.reset();
+        }
+    }, [opened, form]);
+
+    const nextStep = () => setActiveStep((current) => (current < 4 ? current + 1 : current));
 
     const prevStep = () => {
         if (activeStep > 1) setActiveStep(activeStep - 1);
