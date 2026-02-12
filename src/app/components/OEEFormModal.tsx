@@ -29,6 +29,7 @@ import {
     Building,
     Info,
 } from "lucide-react";
+import { useMediaQuery } from "@mantine/hooks";
 import { StepProgress } from "./StepProgress";
 import { GaugeChart } from "./GaugeChart";
 import { useLanguage } from "../LanguageContext";
@@ -82,6 +83,7 @@ function InfoTooltip({ label }: { label: string }) {
 
 export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps) {
     const { t } = useLanguage();
+    const isMobile = useMediaQuery("(max-width: 50em)");
     const [activeStep, setActiveStep] = useState(1);
 
     const form = useForm<OEEData>({
@@ -156,6 +158,7 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
             radius="lg"
             padding={0}
             withCloseButton={false}
+            fullScreen={isMobile}
             overlayProps={{
                 backgroundOpacity: 0.7,
                 blur: 4,

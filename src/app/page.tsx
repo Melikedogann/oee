@@ -141,12 +141,17 @@ interface SavedReport {
   raw_data: ExcelRecord;
 }
 
+import { useMediaQuery } from "@mantine/hooks";
+
 export default function OEECalculator() {
   const { t, language } = useLanguage();
   const [showLanding, setShowLanding] = useState(true);
   const [activeTab, setActiveTab] = useState<string>("dashboard");
   const [modalOpened, setModalOpened] = useState(false);
   const [oeeResults, setOeeResults] = useState<OEEResults | null>(null);
+
+  const isMobile = useMediaQuery("(max-width: 50em)");
+  const gaugeSize = isMobile ? 260 : 300;
 
   // Excel data state
   const [excelData, setExcelData] = useState<ExcelRecord[]>([]);
@@ -818,7 +823,7 @@ export default function OEECalculator() {
                 <Paper p="xl" radius="lg" className={styles.mainGaugeCard}>
                   <SimpleGrid cols={{ base: 1, md: 2 }} spacing="xl">
                     <Box className={styles.gaugeSection}>
-                      <GaugeChart value={oeeResults.oee} size={300} />
+                      <GaugeChart value={oeeResults.oee} size={gaugeSize} />
                       <Badge
                         color={getOEEColor(oeeResults.oee)}
                         size="xl"
@@ -946,7 +951,7 @@ export default function OEECalculator() {
                 </SimpleGrid>
 
                 {/* Action Buttons */}
-                <Group justify="center" gap="md">
+                <Group justify="center" gap="md" className={styles.actionGroup}>
                   <Button
                     leftSection={<Save size={18} />}
                     onClick={handleSaveReport}

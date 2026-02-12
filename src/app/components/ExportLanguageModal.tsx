@@ -1,6 +1,7 @@
 import { Modal, Group, Stack, Text, Button, Radio } from "@mantine/core";
 import { useState } from "react";
 import { FileDown } from "lucide-react";
+import { useMediaQuery } from "@mantine/hooks";
 
 interface ExportLanguageModalProps {
     opened: boolean;
@@ -11,6 +12,7 @@ interface ExportLanguageModalProps {
 
 export function ExportLanguageModal({ opened, onClose, onConfirm, title }: ExportLanguageModalProps) {
     const [selectedLang, setSelectedLang] = useState<"tr" | "en">("tr");
+    const isMobile = useMediaQuery("(max-width: 50em)");
 
     const handleConfirm = () => {
         onConfirm(selectedLang);
@@ -28,6 +30,7 @@ export function ExportLanguageModal({ opened, onClose, onConfirm, title }: Expor
                 </Group>
             }
             centered
+            fullScreen={isMobile}
         >
             <Stack gap="lg">
                 <Text size="sm" c="dimmed">

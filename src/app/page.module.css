@@ -121,11 +121,27 @@
 @media (max-width: 600px) {
   .mainContent {
     margin-left: 0;
-    margin-bottom: 80px;
+    margin-bottom: 0;
     padding: 16px;
+    padding-bottom: 96px;
+    /* 72px sidebar + 24px buffer */
   }
 
   .pageTitle {
     font-size: 20px;
+    margin-bottom: 12px;
   }
+
+  .actionGroup {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .actionGroup button {
+    width: 100%;
+  }
+}
+
+.actionGroup {
+  flex-wrap: wrap;
 }

@@ -201,6 +201,7 @@
 
 @media (max-width: 600px) {
     .sidebar {
+        position: fixed;
         bottom: 0;
         top: auto;
         left: 0;
@@ -214,6 +215,9 @@
         padding: 0;
         background: var(--bg-card);
         /* Ensure solid background */
+        z-index: 1000;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+        /* Add shadow for better separation */
     }
 
     .logoSection,
@@ -228,47 +232,70 @@
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
+        justify-content: center !important;
     }
 
     .navSection {
         flex-direction: row;
         width: 100%;
-        justify-content: space-evenly;
-        /* Even spacing */
+        justify-content: space-around;
+        /* Better spacing than space-evenly for 4-5 items */
         align-items: center;
-        padding: 0 8px;
+        padding: 0 4px;
         gap: 0;
+        margin: 0;
         overflow-x: auto;
         /* Allow scrolling if too many items */
+        -webkit-overflow-scrolling: touch;
     }
 
     .navItem {
         flex-direction: column;
+        justify-content: center;
+        align-items: center;
         padding: 8px 4px;
         gap: 4px;
-        min-width: 50px;
+        min-width: 64px;
+        /* Minimum touch target width */
         height: 100%;
-        border-radius: 0;
-        /* Full height touch target */
+        border-radius: 8px;
+        /* Slight radius for active state */
+        margin: 0 2px;
     }
 
     .navLabel {
         display: block !important;
-        font-size: 9px;
+        font-size: 10px;
+        font-weight: 500;
         text-align: center;
-        line-height: 1;
+        line-height: 1.2;
         white-space: nowrap;
         /* Prevent wrapping */
     }
 
     .navIcon {
-        width: 20px;
-        height: 20px;
+        width: 24px;
+        /* Larger icons for touch */
+        height: 24px;
+        margin-bottom: 2px;
     }
 
     .navItem.active {
         background: transparent;
         border: none;
-        border-top: 2px solid var(--accent-blue);
+        color: var(--accent-blue);
+        position: relative;
+    }
+
+    .navItem.active::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40%;
+        height: 3px;
+        background-color: var(--accent-blue);
+        border-radius: 0 0 4px 4px;
     }
 }
