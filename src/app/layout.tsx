@@ -21,6 +21,12 @@ export const metadata: Metadata = {
   title: "OEE Analyzer | Overall Equipment Effectiveness Calculator",
   description: "Professional OEE (Overall Equipment Effectiveness) calculator tool for measuring manufacturing efficiency. Analyze availability, performance, and quality metrics.",
   keywords: ["OEE", "Overall Equipment Effectiveness", "manufacturing", "efficiency", "production", "metrics"],
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+    userScalable: true,
+  },
 };
 
 const theme = createTheme({

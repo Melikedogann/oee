@@ -44,6 +44,7 @@ import {
   FileSpreadsheet,
   Trash2,
   Download,
+  Languages,
 } from "lucide-react";
 import {
   PieChart,
@@ -144,7 +145,7 @@ interface SavedReport {
 import { useMediaQuery } from "@mantine/hooks";
 
 export default function OEECalculator() {
-  const { t, language } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
   const [showLanding, setShowLanding] = useState(true);
   const [activeTab, setActiveTab] = useState<string>("dashboard");
   const [modalOpened, setModalOpened] = useState(false);
@@ -888,17 +889,17 @@ export default function OEECalculator() {
 
                 {/* Metric Cards */}
                 <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="lg">
-                  <Paper p="xl" radius="lg" className={styles.metricCard}>
+                  <Paper p="xl" radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
                     <Text size="sm" c="dimmed">{t("metric.availability")}</Text>
                     <Title order={2} c="blue">%{oeeResults.availability.toFixed(1)}</Title>
                     <Progress value={Math.min(oeeResults.availability, 100)} color="blue" size="lg" radius="xl" mt="md" />
                   </Paper>
-                  <Paper p="xl" radius="lg" className={styles.metricCard}>
+                  <Paper p="xl" radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
                     <Text size="sm" c="dimmed">{t("metric.performance")}</Text>
                     <Title order={2} c="yellow">%{oeeResults.performance.toFixed(1)}</Title>
                     <Progress value={Math.min(oeeResults.performance, 100)} color="yellow" size="lg" radius="xl" mt="md" />
                   </Paper>
-                  <Paper p="xl" radius="lg" className={styles.metricCard}>
+                  <Paper p="xl" radius="lg" className={isMobile ? styles.metricCardHighlight : styles.metricCard}>
                     <Text size="sm" c="dimmed">{t("metric.quality")}</Text>
                     <Title order={2} c="green">%{oeeResults.quality.toFixed(1)}</Title>
                     <Progress value={Math.min(oeeResults.quality, 100)} color="green" size="lg" radius="xl" mt="md" />
@@ -979,6 +980,7 @@ export default function OEECalculator() {
                     variant="subtle"
                     leftSection={<Calculator size={18} />}
                     onClick={() => setModalOpened(true)}
+                    className={isMobile ? styles.startButtonAnimated : ""}
                   >
                     {t("button.newCalculation")}
                   </Button>
@@ -1459,6 +1461,34 @@ export default function OEECalculator() {
         onClose={() => setExportModalOpen(false)}
         onConfirm={handleExportConfirm}
       />
+      {/* Floating Language Switcher for Mobile */}
+      {isMobile && (
+        <Box
+          style={{
+            position: "fixed",
+            top: 20,
+            right: 20,
+            zIndex: 1001, // Above sidebar/modals
+            background: "rgba(30, 41, 59, 0.8)",
+            backdropFilter: "blur(8px)",
+            padding: "6px 12px",
+            borderRadius: "20px",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.3)",
+            transition: "all 0.2s ease"
+          }}
+          onClick={() => setLanguage(language === "tr" ? "en" : "tr")}
+        >
+          <Languages size={16} color="white" />
+          <Text size="xs" fw={600} c="white">
+            {language === "tr" ? "EN" : "TR"}
+          </Text>
+        </Box>
+      )}
     </Box>
   );
 }

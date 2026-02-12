@@ -139,5 +139,47 @@
 
     .formSection {
         border-right: none;
+        padding: 16px;
+        /* Reduce padding on mobile */
+    }
+
+    /* Hide step header and progress on mobile for compactness */
+    @media (max-width: 600px) {
+        .stepHeader {
+            display: none;
+        }
+
+        /* We'll adding a class to StepProgress wrapper in TSX to target it, 
+           or target the first child of formSection if it's the progress bar.
+           Let's rely on adding a specific class in TSX or targetting via structure if simple.
+           StepProgress is the first child of formSection.
+        */
+        /* Sticky bottom buttons for mobile */
+        .navButtons {
+            position: sticky;
+            bottom: 0;
+            background: var(--bg-card);
+            padding-top: 16px;
+            padding-bottom: 8px;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto !important;
+            /* Push to bottom if content is short */
+            z-index: 10;
+            width: 100%;
+        }
+
+        .formSection {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 100%;
+            /* Ensure full height usage */
+        }
+
+        .modalInner {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
     }
 }

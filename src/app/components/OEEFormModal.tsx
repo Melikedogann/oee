@@ -180,12 +180,14 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
                 <Box className={styles.modalInner}>
                     {/* Left: Form */}
                     <Box className={styles.formSection}>
-                        {/* Step Progress */}
-                        <StepProgress
-                            currentStep={activeStep}
-                            totalSteps={4}
-                            onStepClick={setActiveStep}
-                        />
+                        {/* Step Progress - Hidden on Mobile */}
+                        {!isMobile && (
+                            <StepProgress
+                                currentStep={activeStep}
+                                totalSteps={4}
+                                onStepClick={setActiveStep}
+                            />
+                        )}
 
                         {/* Step 1 */}
                         {activeStep === 1 && (
@@ -311,7 +313,7 @@ export function OEEFormModal({ opened, onClose, onCalculate }: OEEFormModalProps
                         )}
 
                         {/* Navigation */}
-                        <Group justify="space-between" mt="xl">
+                        <Group justify="space-between" mt="xl" className={styles.navButtons}>
                             <Button
                                 variant="subtle"
                                 color="gray"

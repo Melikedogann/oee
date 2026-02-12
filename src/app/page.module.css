@@ -118,6 +118,23 @@
   }
 }
 
+@keyframes pulse-soft {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    transform: scale(1);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+    transform: scale(1.02);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 600px) {
   .mainContent {
     margin-left: 0;
@@ -139,6 +156,27 @@
 
   .actionGroup button {
     width: 100%;
+  }
+
+  /* Centered Start Calculation Button (Initial) */
+  .centerStartBtn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  /* Feature Cards Highlight on Mobile */
+  .kpiCard {
+    border: 1px solid rgba(59, 130, 246, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Animated Start Button at Bottom */
+  .startButtonAnimated {
+    animation: pulse-soft 2s infinite;
+    width: 100%;
+    font-weight: 600;
   }
 }
 
