@@ -1233,8 +1233,8 @@ export default function OEECalculator() {
             {/* Data Table */}
             <Paper p="lg" radius="lg" className={styles.chartCard}>
               <Title order={5} mb="md">{t("analysis.dataTable")}</Title>
-              <ScrollArea h={400}>
-                <Table striped highlightOnHover>
+              <ScrollArea h={400} type="auto" offsetScrollbars>
+                <Table striped highlightOnHover style={{ minWidth: 1000 }}>
                   <Table.Thead>
                     <Table.Tr>
                       <Table.Th>{t("table.date")}</Table.Th>
@@ -1307,8 +1307,8 @@ export default function OEECalculator() {
               </Paper>
             ) : !selectedBatchId ? (
               // Grouped Batch View
-              <ScrollArea>
-                <Table striped highlightOnHover>
+              <ScrollArea type="auto" offsetScrollbars>
+                <Table striped highlightOnHover style={{ minWidth: 700 }}>
                   <Table.Thead>
                     <Table.Tr>
                       <Table.Th>
@@ -1423,8 +1423,8 @@ export default function OEECalculator() {
               </ScrollArea>
             ) : (
               // Detailed Batch View
-              <ScrollArea>
-                <Table striped highlightOnHover>
+              <ScrollArea type="auto" offsetScrollbars>
+                <Table striped highlightOnHover style={{ minWidth: 1000 }}>
                   <Table.Thead>
                     <Table.Tr>
                       <Table.Th>{language === "tr" ? "Firma" : "Company"}</Table.Th>
